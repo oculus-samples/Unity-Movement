@@ -50,7 +50,7 @@ namespace Meta.XR.Movement.Samples
                 WhenUnselected();
             }
 
-            if (_hasPermission)
+            if (_hasPermission && OVRPlugin.eyeGazeInteractionsSupported && OVRPlugin.eyeGazeInteractionsEnabled)
             {
                 OVRPlugin.EyeGazeInteractionState gazeState = default;
                 bool hasGazeState = OVRPlugin.GetEyeGazeInteractionState(OVRPlugin.Step.Render, -1, ref gazeState) && gazeState.IsValid;

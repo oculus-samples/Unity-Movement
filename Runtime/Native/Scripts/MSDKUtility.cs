@@ -4754,6 +4754,19 @@ namespace Meta.XR.Movement
             NativeArray<byte> data,
             ref DeserializedSnapshotData deserializedSnapshotData)
         {
+            // The native plugin writes whole skeletons into the arrays that are created.
+            GetSkeletonInfo(handle, SkeletonType.SourceSkeleton, out var sourceInfo);
+            GetSkeletonInfo(handle, SkeletonType.TargetSkeleton, out var targetInfo);
+            static bool IsSmaller<T>(NativeArray<T> array, int count) where T : struct =>
+                array.IsCreated && array.Length < count;
+            if (IsSmaller(deserializedSnapshotData.SourceSkeletonPose, sourceInfo.JointCount) ||
+                IsSmaller(deserializedSnapshotData.TargetSkeletonPose, targetInfo.JointCount) ||
+                IsSmaller(deserializedSnapshotData.FacePose, targetInfo.BlendShapeCount))
+            {
+                Debug.LogError("Deserialization arrays must hold the whole skeletons, or not be created.");
+                return false;
+            }
+
             Result success;
             using (new ProfilerScope(nameof(DeserializeSkeletonAndFace)))
             {

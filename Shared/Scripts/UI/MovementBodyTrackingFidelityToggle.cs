@@ -50,5 +50,34 @@ namespace Meta.XR.Movement.Samples
         {
             _worldText.text = OVRBody.Fidelity == BodyTrackingFidelity2.Low ? _lowFidelity : _highFidelity;
         }
+
+#if UNITY_EDITOR
+        private const string _fidelityBeforePlayModeKey = "Meta.XR.Movement.FidelityBeforePlayMode";
+
+        // In the Editor, OVRBody.Fidelity writes to the project's runtime settings asset,
+        // so the value it had before Play mode is put back once Play mode ends.
+        // SessionState keeps the value across the domain reload on entering Play mode.
+        [UnityEditor.InitializeOnLoadMethod]
+        private static void RestoreFidelityAfterPlayMode()
+        {
+            UnityEditor.EditorApplication.playModeStateChanged += state =>
+            {
+                if (state == UnityEditor.PlayModeStateChange.ExitingEditMode)
+                {
+                    UnityEditor.SessionState.SetInt(_fidelityBeforePlayModeKey,
+                        (int)OVRRuntimeSettings.GetRuntimeSettings().BodyTrackingFidelity);
+                }
+                else if (state == UnityEditor.PlayModeStateChange.EnteredEditMode)
+                {
+                    var fidelity = UnityEditor.SessionState.GetInt(_fidelityBeforePlayModeKey, -1);
+                    if (fidelity >= 0)
+                    {
+                        OVRRuntimeSettings.GetRuntimeSettings().BodyTrackingFidelity = (BodyTrackingFidelity2)fidelity;
+                        UnityEditor.SessionState.EraseInt(_fidelityBeforePlayModeKey);
+                    }
+                }
+            };
+        }
+#endif
     }
 }

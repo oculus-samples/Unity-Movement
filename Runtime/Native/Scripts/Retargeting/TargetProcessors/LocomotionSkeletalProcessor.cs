@@ -139,6 +139,15 @@ namespace Meta.XR.Movement.Retargeting
             _characterRetargeter.rotation = targetRot;
             _characterRetargeter.position = targetPos;
 
+            var inverseTargetRot = Quaternion.Inverse(targetRot);
+            for (var i = 0; i < pose.Length; i++)
+            {
+                var joint = pose[i];
+                joint.Position = inverseTargetRot * (joint.Position - targetPos);
+                joint.Orientation = inverseTargetRot * joint.Orientation;
+                pose[i] = joint;
+            }
+
             _velocity = Vector3.MoveTowards(_velocity, Vector3.zero, _animationSpeed * Time.deltaTime);
             _rotationalVelocity =
                 Quaternion.RotateTowards(_rotationalVelocity, Quaternion.identity,

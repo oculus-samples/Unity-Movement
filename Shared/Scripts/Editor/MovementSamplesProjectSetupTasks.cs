@@ -18,6 +18,11 @@ namespace Meta.XR.Movement.Samples
 
         private const OVRProjectSetup.TaskGroup _group = OVRProjectSetup.TaskGroup.Features;
 
+        private const string SamplesLayersDescription =
+            "Applies when the active scene contains a MovementSceneLoader. The samples assign their character " +
+            "and mirrored-character objects to layers 10 and 11 by index, so those layers need to exist. Click " +
+            "Apply to name them 'Character' and 'MirroredCharacter', or set them in Tags and Layers.";
+
         static MovementSamplesProjectSetupTasks()
         {
             OVRProjectSetup.AddTask(
@@ -41,6 +46,9 @@ namespace Meta.XR.Movement.Samples
 
                     return true;
                 },
+#if META_XR_CORE_PST_EXTENDED_DESCRIPTIONS
+                extendedDescription: SamplesLayersDescription,
+#endif
                 message: "Layers 10 and 11 must be indexed for the samples to display correctly.",
                 fix: group =>
                 {

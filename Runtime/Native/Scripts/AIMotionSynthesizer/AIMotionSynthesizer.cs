@@ -23,17 +23,80 @@ namespace Meta.XR.Movement.AI
         /// </summary>
         public float CurrentBlendFactor => _currentBlendFactor;
 
+        /// <summary>
+        /// The pose the last <see cref="GetBlendedPose"/> result is relative to: a blended joint mapped through it lands
+        /// in the space of the body tracking input, so world-space data such as tracked hands can follow the body.
+        /// </summary>
+        internal Pose BlendedPoseOrigin
+        {
+            get
+            {
+                if (_config.RootMotionMode == RootMotionMode.None || !_bodyPose.IsCreated ||
+                    _aiMotionSynthesizerRootPose is not { } rootPose)
+                {
+                    return Pose.identity;
+                }
+
+                var root = new Pose(rootPose.Position, rootPose.Orientation);
+                var hips = (int)SkeletonData.FullBodyTrackingBoneId.Hips;
+                var trackedHips = _bodyPose[hips];
+                if (_config.EnableSynthesizedStandingPose && _currentBlendFactor < 1f)
+                {
+                    // The native blending attaches the tracked upper body to the synthesized hips, turned by the rotation
+                    // from the tracked hips to the synthesized ones. The hips come from the synthesizer, as the blended
+                    // pose may already be disposed or changed by source processors; the blending puts its root right
+                    // under them.
+                    if (!MSDKAIMotionSynthesizer.GetPose(_aiMotionSynthesizerHandle, out var synthesized, out _,
+                            _bodyPose.Length, MSDKAIMotionSynthesizer.RootMotionMode.LocalSpace))
+                    {
+                        return root;
+                    }
+
+                    var blendedHips = synthesized[hips];
+                    synthesized.Dispose();
+                    blendedHips.Position = new Vector3(0f, blendedHips.Position.y, 0f);
+                    var rotation = trackedHips.Orientation * Quaternion.Inverse(blendedHips.Orientation);
+                    return new Pose(trackedHips.Position - rotation * blendedHips.Position, rotation);
+                }
+
+                var bodyTrackingOnly = !_config.EnableSynthesizedStandingPose &&
+                    _config.UpperBodySource == MSDKAIMotionSynthesizer.PoseSource.BodyTracking &&
+                    _config.LowerBodySource == MSDKAIMotionSynthesizer.PoseSource.BodyTracking;
+                if (_config.RootAlignmentDirection != MSDKAIMotionSynthesizer.RootAlignmentDirection.AIMotionSynthesizer ||
+                    bodyTrackingOnly ||
+                    !MSDKAIMotionSynthesizer.GetPose(_aiMotionSynthesizerHandle, out var pose, out var synthesizedRoot,
+                        _bodyPose.Length, MSDKAIMotionSynthesizer.RootMotionMode.WorldSpace))
+                {
+                    return root;
+                }
+
+                pose.Dispose();
+                // The native blending moves the tracked pose from the user's root, taken from the tracked hips, onto the
+                // root of the synthesized pose.
+                var forward = trackedHips.Orientation * Vector3.up;
+                forward.y = 0f;
+                var userRoot = new Pose(
+                    new Vector3(trackedHips.Position.x, 0f, trackedHips.Position.z),
+                    forward.sqrMagnitude > 1e-6f ? Quaternion.LookRotation(forward.normalized, Vector3.up) : Quaternion.identity);
+                var toUser = userRoot.rotation * Quaternion.Inverse(synthesizedRoot.Orientation);
+                return new Pose(
+                    userRoot.position + toUser * (root.position - synthesizedRoot.Position),
+                    toUser * root.rotation);
+            }
+        }
+
         private readonly AIMotionSynthesizerConfig _config;
         private readonly Transform _rootTransform;
 
-        private bool _isInitialized;
+        internal bool _isInitialized;
         private IAIMotionSynthesizerInputProvider _runtimeInputProvider;
-        private ulong _aiMotionSynthesizerHandle = MSDKAIMotionSynthesizer.INVALID_HANDLE;
+        internal ulong _aiMotionSynthesizerHandle = MSDKAIMotionSynthesizer.INVALID_HANDLE;
         private float _currentBlendFactor;
         private int[] _parentIndices;
-        private NativeArray<NativeTransform> _bodyPose;
+        internal NativeArray<NativeTransform> _bodyPose;
         private NativeArray<NativeTransform> _blendedPose;
-        private NativeTransform _aiMotionSynthesizerRootPose;
+        // Null until the synthesizer produced a pose.
+        internal NativeTransform? _aiMotionSynthesizerRootPose;
 
         /// <summary>
         /// Creates a new AI Motion Synthesizer engine instance.
@@ -159,6 +222,7 @@ namespace Meta.XR.Movement.AI
             };
 
             bool success;
+            NativeTransform rootPose;
             if (_config.EnableSynthesizedStandingPose)
             {
                 success = MSDKAIMotionSynthesizer.GetSynthesizedPoseByRef(
@@ -168,7 +232,7 @@ namespace Meta.XR.Movement.AI
                     _config.RootAlignmentDirection,
                     nativeRootMotionMode,
                     ref _blendedPose,
-                    out _aiMotionSynthesizerRootPose);
+                    out rootPose);
 
                 if (!success)
                 {
@@ -187,7 +251,7 @@ namespace Meta.XR.Movement.AI
                     _currentBlendFactor,
                     nativeRootMotionMode,
                     ref _blendedPose,
-                    out _aiMotionSynthesizerRootPose);
+                    out rootPose);
 
                 if (!success)
                 {
@@ -196,6 +260,7 @@ namespace Meta.XR.Movement.AI
                 }
             }
 
+            _aiMotionSynthesizerRootPose = rootPose;
             return _blendedPose;
         }
 
@@ -219,10 +284,11 @@ namespace Meta.XR.Movement.AI
                     // Root transform remains untouched - do nothing
                     break;
                 case RootMotionMode.ApplyRootMotion:
-                    // Apply the AI Motion Synthesizer root pose to the transform
-                    _rootTransform.SetLocalPositionAndRotation(
-                        _aiMotionSynthesizerRootPose.Position,
-                        _aiMotionSynthesizerRootPose.Orientation);
+                    // Apply the AI Motion Synthesizer root pose to the transform, once there is one
+                    if (_aiMotionSynthesizerRootPose is { } rootPose)
+                    {
+                        _rootTransform.SetLocalPositionAndRotation(rootPose.Position, rootPose.Orientation);
+                    }
                     break;
                 case RootMotionMode.ApplyFromReference:
                     // Copy the reference transform's position and rotation to root

@@ -132,9 +132,10 @@ namespace Meta.XR.Movement.Retargeting.Editor
             rightFoot = GetLowestChildJointIndex(handle, rightFoot);
             var leftFootParents = GetParentJointIndices(handle, leftFoot, leftLeg);
             var rightFootParents = GetParentJointIndices(handle, rightFoot, rightLeg);
-            var indices = new List<TargetJointIndex> { new(hipsIndex) };
-            indices.AddRange(leftFootParents.Select(i => new TargetJointIndex(i)));
-            indices.AddRange(rightFootParents.Select(i => new TargetJointIndex(i)));
+            MSDKUtility.GetJointNames(handle, MSDKUtility.SkeletonType.TargetSkeleton, out var jointNames);
+            var indices = new List<TargetJointIndex> { new(hipsIndex, jointNames[hipsIndex]) };
+            indices.AddRange(leftFootParents.Select(i => new TargetJointIndex(i, jointNames[i])));
+            indices.AddRange(rightFootParents.Select(i => new TargetJointIndex(i, jointNames[i])));
             indices.Sort();
             animSkeletalProcessor.AnimBlendIndices = indices.ToArray();
             MSDKUtility.DestroyHandle(handle);

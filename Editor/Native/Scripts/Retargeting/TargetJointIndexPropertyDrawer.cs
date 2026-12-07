@@ -43,7 +43,7 @@ namespace Meta.XR.Movement.Retargeting.Editor
         {
             EditorGUI.BeginProperty(position, label, property);
 
-            var indexProp = property.FindPropertyRelative("Index");
+            var indexProp = property.FindPropertyRelative(nameof(TargetJointIndex.Index));
 
             // Update joint names if needed (only once per frame)
             if (_jointNames == null || _jointIndices == null ||
@@ -61,6 +61,8 @@ namespace Meta.XR.Movement.Retargeting.Editor
             if (EditorGUI.EndChangeCheck())
             {
                 indexProp.intValue = newIndex;
+                property.FindPropertyRelative(nameof(TargetJointIndex.Name)).stringValue =
+                    newIndex >= 0 && newIndex < (_jointNames?.Length ?? 0) ? _jointNames[newIndex] : string.Empty;
             }
 
             EditorGUI.EndProperty();

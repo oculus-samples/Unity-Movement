@@ -256,7 +256,7 @@ namespace Meta.XR.Movement.FaceTracking
 
         private void ApplyLayerMask()
         {
-            Camera[] cameras = Resources.FindObjectsOfTypeAll<Camera>();
+            Camera[] cameras = FindObjectsByType<Camera>(FindObjectsInactive.Include, FindObjectsSortMode.None);
 
             // Hide the original gameobject from all cameras
             int invisibleMask = GetHiddenMeshMask();

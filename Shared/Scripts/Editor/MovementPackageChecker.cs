@@ -32,7 +32,7 @@ namespace Meta.XR.Movement.Samples
             if (ShouldRunPackageCheck())
             {
                 EditorApplication.update += CheckForPackageInstallation;
-                _request = Client.List();
+                _request = Client.List(offlineMode: true, includeIndirectDependencies: true);
             }
         }
 

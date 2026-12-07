@@ -96,7 +96,7 @@ namespace Meta.XR.Movement.Retargeting
         /// Data associated with running CCD.
         /// </summary>
         [SerializeField]
-        protected CCDSkeletalData[] _ccdData;
+        protected internal CCDSkeletalData[] _ccdData;
 
         private CharacterRetargeter _characterRetargeter;
 

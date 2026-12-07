@@ -32,6 +32,7 @@ namespace Meta.XR.Movement.Retargeting.Editor
             _skeletonRetargeter = serializedObject.FindProperty("_skeletonRetargeter");
             _sourceProcessorContainers = serializedObject.FindProperty("_sourceProcessorContainers");
             _targetProcessorContainers = serializedObject.FindProperty("_targetProcessorContainers");
+            ResolveTargetJointIndices();
         }
 
         /// <inheritdoc />
@@ -51,6 +52,88 @@ namespace Meta.XR.Movement.Retargeting.Editor
             }
 
             serializedObject.ApplyModifiedProperties();
+            if (GUI.changed)
+            {
+                ResolveTargetJointIndices();
+            }
+
+            serializedObject.Update();
+        }
+
+        [MenuItem("Movement SDK/Record Processor Joint Names")]
+        private static void RecordProcessorJointNamesOfSelection()
+        {
+            var count = 0;
+            foreach (var gameObject in Selection.gameObjects)
+            {
+                foreach (var retargeter in gameObject.GetComponentsInChildren<CharacterRetargeter>(true))
+                {
+                    count += RecordProcessorJointNames(retargeter) ? 1 : 0;
+                }
+            }
+
+            AssetDatabase.SaveAssets();
+            Debug.Log($"Recorded processor joint names in {count} character retargeter(s).");
+        }
+
+        // Only for indices known to be right: a stale index would be recorded as intended.
+        private static bool RecordProcessorJointNames(CharacterRetargeter retargeter)
+        {
+            if (retargeter.TargetProcessorContainers == null || string.IsNullOrEmpty(retargeter.Config) ||
+                !MSDKUtility.CreateOrUpdateHandle(retargeter.Config, out var handle))
+            {
+                return false;
+            }
+
+            MSDKUtility.GetJointNames(handle, MSDKUtility.SkeletonType.TargetSkeleton, out var jointNames);
+            MSDKUtility.DestroyHandle(handle);
+            Undo.RecordObject(retargeter, "Record Processor Joint Names");
+            var changed = false;
+            foreach (var container in retargeter.TargetProcessorContainers)
+            {
+                changed |= container?.ResolveJoints(jointNames, true, retargeter) ?? false;
+            }
+
+            if (changed)
+            {
+                PrefabUtility.RecordPrefabInstancePropertyModifications(retargeter);
+                EditorUtility.SetDirty(retargeter);
+            }
+
+            return changed;
+        }
+
+        // Saves the resolved indices too, for older package versions, which only read the indices.
+        private void ResolveTargetJointIndices()
+        {
+            if (Application.isPlaying)
+            {
+                return;
+            }
+
+            foreach (var t in targets)
+            {
+                if (t is not CharacterRetargeter retargeter || string.IsNullOrEmpty(retargeter.Config) ||
+                    !MSDKUtility.CreateOrUpdateHandle(retargeter.Config, out var handle))
+                {
+                    continue;
+                }
+
+                try
+                {
+                    Undo.RecordObject(retargeter, "Update Target Joint Indices");
+                    if (retargeter.ResolveTargetJointIndices(handle))
+                    {
+                        PrefabUtility.RecordPrefabInstancePropertyModifications(retargeter);
+                        EditorUtility.SetDirty(retargeter);
+                    }
+                }
+                finally
+                {
+                    MSDKUtility.DestroyHandle(handle);
+                }
+            }
+
             serializedObject.Update();
         }
 

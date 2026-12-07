@@ -27,12 +27,15 @@ namespace Meta.XR.Movement.Retargeting
         [SerializeField] protected bool _enableAIMotionSynthesizer;
         [SerializeField] protected AIMotionSynthesizerConfig _aiMotionSynthesizerConfig = new();
 
-        protected AI.AIMotionSynthesizer _aiMotionSynthesizer;
+        protected internal AI.AIMotionSynthesizer _aiMotionSynthesizer;
         protected OVRPlugin.BodyJointSet _currentSkeletonType;
         protected int _skeletalChangedCount = -1;
         protected int _currentSkeletalChangeCount = -1;
         protected float _currentValidBodyTrackingTime;
-        protected bool _isValid;
+        protected internal bool _isValid;
+
+        internal Pose SkeletonPoseOrigin =>
+            _isValid && IsSynthesizerActive ? _aiMotionSynthesizer.BlendedPoseOrigin : Pose.identity;
 
         private bool IsUpperBody => ProvidedSkeletonType == OVRPlugin.BodyJointSet.UpperBody;
         private bool IsSynthesizerActive => _enableAIMotionSynthesizer && _aiMotionSynthesizer is { IsInitialized: true };

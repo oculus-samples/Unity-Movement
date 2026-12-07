@@ -138,6 +138,12 @@ Shader "Movement/PBR (Metallic)"
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS_CASCADE
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
+            // Forward+, renamed in URP 17.1 (Unity 6.1).
+            #if UNITY_VERSION >= 60000100
+            #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
+            #else
+            #pragma multi_compile _ _FORWARD_PLUS
+            #endif
             #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
             #pragma multi_compile _ LIGHTMAP_SHADOW_MIXING
@@ -147,6 +153,7 @@ Shader "Movement/PBR (Metallic)"
             // Unity defined keywords
             #pragma multi_compile _ DIRLIGHTMAP_COMBINED
             #pragma multi_compile _ LIGHTMAP_ON
+            #pragma multi_compile_fog
 
             #pragma multi_compile_local _ _RECALCULATE_NORMALS
             #pragma multi_compile_instancing

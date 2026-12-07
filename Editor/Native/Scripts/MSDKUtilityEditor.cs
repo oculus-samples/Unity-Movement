@@ -222,11 +222,15 @@ namespace Meta.XR.Movement.Editor
                 asset = activeObject; // Use the current object as the asset
             }
 
-            // Get metadata.
-            var metadataObj = GetOrCreateMetadata(asset, activeObject);
+            Undo.RegisterFullObjectHierarchyUndo(activeObject, "Add Character Retargeter");
 
-            // Register undo for the complete object hierarchy before making changes
-            Undo.RegisterCompleteObjectUndo(activeObject, "Add Character Retargeter");
+            // Creating the retargeting config can align transforms in the character hierarchy.
+            var metadataObj = GetOrCreateMetadata(asset, activeObject);
+            if (metadataObj == null || metadataObj.ConfigJson == null)
+            {
+                throw new InvalidOperationException(
+                    $"Could not create a retargeting configuration for {activeObject.name}.");
+            }
 
             // Check if components already exist to register undo properly
             var hasCharacterRetargeter = activeObject.GetComponent<CharacterRetargeter>() != null;
@@ -367,7 +371,6 @@ namespace Meta.XR.Movement.Editor
 
                 // Create the retargeter and config first
                 AddCharacterRetargeter(activeObject);
-                return;
             }
 
             CreateAlignmentSceneFromHierarchy(activeObject);
@@ -849,75 +852,81 @@ namespace Meta.XR.Movement.Editor
             targetObject.transform.position = Vector3.zero;
             targetObject.transform.rotation = Quaternion.identity;
 
-            // Get or create source data
-            if (customSourceData == null)
+            try
             {
-                // If we have an existing config, extract source data from it instead of searching for the source config
-                if (!string.IsNullOrEmpty(configPath))
-                {
-                    var existingConfigAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(configPath);
-                    if (existingConfigAsset != null)
-                    {
-                        customSourceData = SkeletonData.CreateFromConfig(existingConfigAsset.text,
-                            MSDKUtility.SkeletonType.SourceSkeleton);
-                    }
-                }
-
-                // Only search for SkeletonData asset if we don't have existing config or extraction failed
+                // Get or create source data
                 if (customSourceData == null)
                 {
-                    customSourceData = FindSourceSkeletonData("OVRSkeletonData");
+                    // If we have an existing config, extract source data from it instead of searching for the source config
+                    if (!string.IsNullOrEmpty(configPath))
+                    {
+                        var existingConfigAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(configPath);
+                        if (existingConfigAsset != null)
+                        {
+                            customSourceData = SkeletonData.CreateFromConfig(existingConfigAsset.text,
+                                MSDKUtility.SkeletonType.SourceSkeleton);
+                        }
+                    }
+
+                    // Only search for SkeletonData asset if we don't have existing config or extraction failed
                     if (customSourceData == null)
                     {
-                        Debug.LogError($"Failed to load source skeleton data.");
-                        return null;
+                        customSourceData = FindSourceSkeletonData("OVRSkeletonData");
+                        if (customSourceData == null)
+                        {
+                            Debug.LogError($"Failed to load source skeleton data.");
+                            return null;
+                        }
                     }
                 }
-            }
 
-            // Get or create target data
-            var targetData = customTargetData ?? SkeletonData.CreateFromTransform(targetObject.transform);
-            if (customTargetData == null)
-            {
-                // Only warn when building from the model, not on every edit (e.g. joint removal) in the editor.
-                WarnIfUnexpectedHeight(
-                    PrefabUtility.GetCorrespondingObjectFromOriginalSource(targetObject) ?? targetObject, targetData);
-            }
+                // Get or create target data
+                var targetData = customTargetData ?? SkeletonData.CreateFromTransform(targetObject.transform);
+                if (customTargetData == null)
+                {
+                    // Only warn when building from the model, not on every edit (e.g. joint removal) in the editor.
+                    WarnIfUnexpectedHeight(
+                        PrefabUtility.GetCorrespondingObjectFromOriginalSource(targetObject) ?? targetObject, targetData);
+                }
 
-            // Get blendshape data
-            var skinnedMeshRenderers = GetValidSkinnedMeshRenderers(targetObject);
-            var blendshapeNames = GetBlendshapeNames(skinnedMeshRenderers);
+                // Get blendshape data
+                var skinnedMeshRenderers = GetValidSkinnedMeshRenderers(targetObject);
+                var blendshapeNames = GetBlendshapeNames(skinnedMeshRenderers);
 
-            // Create the configuration JSON
-            var configJsonString = MSDKUtilityHelper.CreateRetargetingConfig(
-                blendshapeNames, customSourceData, targetData, targetObject.name);
-            if (string.IsNullOrEmpty(configJsonString))
-            {
-                Debug.LogError("Error in creating retargeting config!");
-                return null;
-            }
+                // Create the configuration JSON
+                var configJsonString = MSDKUtilityHelper.CreateRetargetingConfig(
+                    blendshapeNames, customSourceData, targetData, targetObject.name);
+                if (string.IsNullOrEmpty(configJsonString))
+                {
+                    Debug.LogError("Error in creating retargeting config!");
+                    return null;
+                }
 
-            // Determine save path
-            var finalConfigPath = DetermineConfigPath(targetObject, configPath, promptForPath);
-            if (string.IsNullOrEmpty(finalConfigPath))
-            {
-                return null; // User cancelled or path determination failed
-            }
+                // Determine save path
+                var finalConfigPath = DetermineConfigPath(targetObject, configPath, promptForPath);
+                if (string.IsNullOrEmpty(finalConfigPath))
+                {
+                    return null; // User cancelled or path determination failed
+                }
 
-            // Write and create asset
-            File.WriteAllText(finalConfigPath, configJsonString);
-            AssetDatabase.SaveAssets();
-            AssetDatabase.ImportAsset(finalConfigPath);
-
-            var configAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(finalConfigPath);
-            if (configAsset != null)
-            {
-                EditorUtility.SetDirty(configAsset);
+                // Write and create asset
+                File.WriteAllText(finalConfigPath, configJsonString);
                 AssetDatabase.SaveAssets();
-            }
+                AssetDatabase.ImportAsset(finalConfigPath);
 
-            targetObject.transform.SetPositionAndRotation(originalPos, originalRot);
-            return configAsset;
+                var configAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(finalConfigPath);
+                if (configAsset != null)
+                {
+                    EditorUtility.SetDirty(configAsset);
+                    AssetDatabase.SaveAssets();
+                }
+
+                return configAsset;
+            }
+            finally
+            {
+                targetObject.transform.SetPositionAndRotation(originalPos, originalRot);
+            }
         }
 
         /// <summary>

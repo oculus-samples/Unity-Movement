@@ -12,6 +12,10 @@ namespace Meta.XR.Movement.Networking.NGO.Editor
     [InitializeOnLoad]
     internal static class NetworkCharacterNGOSetupRules
     {
+        private const string NetworkedCharacterNGOPrefabsDescription =
+            "The Networked Retargeted Character block's prefabs must be on the Network Prefabs list for Netcode to " +
+            "replicate them. Add the block's prefabs to the list.";
+
         static NetworkCharacterNGOSetupRules()
         {
             var methodIsPrefabContainedInNetworkManagerBB = GetMethodWithReflection(
@@ -50,6 +54,9 @@ namespace Meta.XR.Movement.Networking.NGO.Editor
                     Fix();
                 },
                 fixMessage: "Add the Networked Retargeted Character prefab to the network prefabs list",
+#if META_XR_CORE_PST_EXTENDED_DESCRIPTIONS
+                extendedDescription: NetworkedCharacterNGOPrefabsDescription,
+#endif
                 message:
                 "When using the Networked Retargeted Character NGO Block, you must add its prefabs to the network prefabs list"
             );

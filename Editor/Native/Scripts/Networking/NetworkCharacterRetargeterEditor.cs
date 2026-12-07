@@ -119,10 +119,8 @@ namespace Meta.XR.Movement.Networking.Editor
                 EditorGUILayout.BeginHorizontal();
                 {
                     EditorGUILayout.LabelField("Send Config", EditorStyles.boldLabel);
-                    if (networkConfig != null &&
-                        (_bodyIndicesToSend.arraySize == 0 && _bodyIndicesToSync.arraySize == 0 &&
-                         _faceIndicesToSend.arraySize == 0) ||
-                        GUILayout.Button("Fill default send indices"))
+                    // Empty lists send every joint and shape, so don't fill them unless asked.
+                    if (GUILayout.Button("Fill default send indices"))
                     {
                         if (networkConfig.NumberOfJoints > 0 && _bodyIndicesToSend != null &&
                             _bodyIndicesToSync != null)
