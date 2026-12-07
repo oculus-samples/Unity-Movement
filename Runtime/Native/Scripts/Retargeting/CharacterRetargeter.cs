@@ -306,6 +306,7 @@ namespace Meta.XR.Movement.Retargeting
 
             if (_targetProcessorContainers != null)
             {
+                ResolveTargetJointIndices(RetargetingHandle);
                 foreach (var targetProcessorContainer in _targetProcessorContainers)
                 {
                     targetProcessorContainer?.GetCurrentProcessor()?.Initialize(this);
@@ -316,6 +317,23 @@ namespace Meta.XR.Movement.Retargeting
             {
                 transform.localScale = Vector3.zero;
             }
+        }
+
+        internal bool ResolveTargetJointIndices(ulong handle)
+        {
+            if (_targetProcessorContainers == null ||
+                !GetJointNames(handle, SkeletonType.TargetSkeleton, out var jointNames))
+            {
+                return false;
+            }
+
+            var changed = false;
+            foreach (var targetProcessorContainer in _targetProcessorContainers)
+            {
+                changed |= targetProcessorContainer?.ResolveJoints(jointNames, false, this) ?? false;
+            }
+
+            return changed;
         }
 
         /// <summary>
@@ -396,8 +414,6 @@ namespace Meta.XR.Movement.Retargeting
                 WorldPose = _skeletonRetargeter.RetargetedPose,
                 LocalPose = _skeletonRetargeter.RetargetedPoseLocal,
                 LocalTPose = _skeletonRetargeter.TargetReferencePoseLocal,
-                LeftWristIndex = GetJointIndexByKnownJointType(RetargetingHandle, SkeletonType.TargetSkeleton, KnownJointType.LeftWrist, out var leftWristIndex) ? leftWristIndex : INVALID_JOINT_INDEX,
-                RightWristIndex = GetJointIndexByKnownJointType(RetargetingHandle, SkeletonType.TargetSkeleton, KnownJointType.RightWrist, out var rightWristIndex) ? rightWristIndex : INVALID_JOINT_INDEX,
             };
             _convertPoseJobHandle = job.Schedule();
 

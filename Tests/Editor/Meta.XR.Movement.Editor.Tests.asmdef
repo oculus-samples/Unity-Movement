@@ -4,7 +4,12 @@
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "Meta.XR.Movement.Editor"
+        "Meta.XR.Movement",
+        "Meta.XR.Movement.Editor",
+        "Oculus.VR",
+        "Meta.XR.Movement.Tracking",
+        "Meta.XR.Movement.Networking",
+        "Oculus.Interaction"
     ],
     "includePlatforms": [
         "Editor"
@@ -19,6 +24,12 @@
     "defineConstraints": [
         "UNITY_INCLUDE_TESTS"
     ],
-    "versionDefines": [],
+    "versionDefines": [
+        {
+            "name": "com.meta.xr.sdk.interaction",
+            "expression": "",
+            "define": "ISDK_DEFINED"
+        }
+    ],
     "noEngineReferences": false
 }

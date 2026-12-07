@@ -101,18 +101,23 @@ namespace Meta.XR.Movement.Retargeting
 
             public void Execute(int index, Transform transform)
             {
+                var isRotationOnly = CurrentRotationIndex >= 0 &&
+                                     CurrentRotationIndex < RotationOnlyIndices.Length &&
+                                     RotationOnlyIndices[CurrentRotationIndex] == index;
+                // Advance past unmapped joints too, or every later rotation-only joint gets positions.
+                if (isRotationOnly)
+                {
+                    CurrentRotationIndex++;
+                }
+
                 if (MappedJointMask.IsCreated && MappedJointMask[index] == 0)
                 {
                     return;
                 }
 
                 var bodyPose = BodyPose[index];
-                var isRotationOnly = CurrentRotationIndex >= 0 &&
-                                     CurrentRotationIndex < RotationOnlyIndices.Length &&
-                                     RotationOnlyIndices[CurrentRotationIndex] == index;
                 if (isRotationOnly && index != RootJointIndex && index != HipsJointIndex)
                 {
-                    CurrentRotationIndex++; // Advance to next rotation-only index
                     transform.localRotation = bodyPose.Orientation;
                 }
                 else
@@ -170,11 +175,6 @@ namespace Meta.XR.Movement.Retargeting
             [ReadOnly]
             public NativeArray<NativeTransform> LocalTPose;
 
-            [ReadOnly]
-            internal int LeftWristIndex;
-            [ReadOnly]
-            internal int RightWristIndex;
-
             /// <summary>
             /// Output array for the converted local space poses.
             /// </summary>
@@ -220,33 +220,6 @@ namespace Meta.XR.Movement.Retargeting
                         if (i != HipsJointIndex && parentIndex != RootJointIndex)
                         {
                             localPosition = Vector3.Scale(localPosition, inverseHipsScale);
-                        }
-
-                        if (LeftWristIndex >= 0 || RightWristIndex >= 0)
-                        {
-                            bool insideHand = false;
-                            // Bounded so a malformed hierarchy cannot spin forever inside a job.
-                            var ancestor = parentIndex;
-                            for (var step = 0; step < ParentIndices.Length && ancestor >= 0; step++)
-                            {
-                                if (ancestor == LeftWristIndex || ancestor == RightWristIndex)
-                                {
-                                    insideHand = true;
-                                    break;
-                                }
-
-                                ancestor = ParentIndices[ancestor];
-                            }
-
-                            // Target rest offsets keep skinned hand hierarchies connected when source topology differs.
-                            if (insideHand)
-                            {
-                                var restOffset = LocalTPose[i].Position;
-                                if (restOffset.sqrMagnitude > 1e-12f)
-                                {
-                                    localPosition = restOffset;
-                                }
-                            }
                         }
 
                         pose.Position = localPosition;

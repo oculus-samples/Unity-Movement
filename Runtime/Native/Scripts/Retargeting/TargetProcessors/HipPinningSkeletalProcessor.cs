@@ -108,10 +108,10 @@ namespace Meta.XR.Movement.Retargeting
         private Transform _targetHips;
 
         [SerializeField]
-        private HipPinningData _leftData = new();
+        internal HipPinningData _leftData = new();
 
         [SerializeField]
-        private HipPinningData _rightData = new();
+        internal HipPinningData _rightData = new();
 
         private int _hipsJointIndex;
         private int _rootJointIndex;

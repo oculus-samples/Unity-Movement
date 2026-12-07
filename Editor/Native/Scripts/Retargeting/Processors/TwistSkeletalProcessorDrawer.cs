@@ -98,8 +98,15 @@ namespace Meta.XR.Movement.Retargeting.Editor
                     EditorGUI.LabelField(propertyRect, serializedLabel);
                     propertyRect.x += position.width * 0.25f;
                     propertyRect.width += position.width * 0.5f;
-                    serializedProperty.intValue =
+                    EditorGUI.BeginChangeCheck();
+                    var sourceIndex =
                         EditorGUI.IntPopup(propertyRect, serializedProperty.intValue, _jointNames, _jointIndices);
+                    if (EditorGUI.EndChangeCheck())
+                    {
+                        serializedProperty.intValue = sourceIndex;
+                        property.FindPropertyRelative(nameof(TwistSkeletalProcessor._sourceName)).stringValue =
+                            sourceIndex >= 0 && sourceIndex < _jointNames.Length ? _jointNames[sourceIndex] : string.Empty;
+                    }
                 }
                 else
                 {
@@ -127,7 +134,7 @@ namespace Meta.XR.Movement.Retargeting.Editor
             if (GUI.Button(buttonRect, "Estimate Twist Axis"))
             {
                 EstimateTwistAxis(_retargeter, property, property.FindPropertyRelative("_sourceIndex").intValue,
-                    property.FindPropertyRelative("_targetData").GetArrayElementAtIndex(0).FindPropertyRelative("Index")
+                    property.FindPropertyRelative("_targetData").GetArrayElementAtIndex(0).FindPropertyRelative(nameof(TwistSkeletalProcessor.TwistData.Index))
                         .intValue);
             }
 
@@ -166,17 +173,20 @@ namespace Meta.XR.Movement.Retargeting.Editor
             CreateOrUpdateHandle(retargeter.Config, out var handle);
             GetJointIndexByKnownJointType(handle, SkeletonType.TargetSkeleton, jointType, out var sourceIndex);
             GetParentJointIndexes(handle, SkeletonType.TargetSkeleton, out var parentIndices);
+            GetJointNames(handle, SkeletonType.TargetSkeleton, out var jointNames);
 
             var targetIndex = parentIndices[sourceIndex];
             var arrayProperty = property.FindPropertyRelative(_arrayName);
             property.FindPropertyRelative("_sourceIndex").intValue = sourceIndex;
+            property.FindPropertyRelative(nameof(TwistSkeletalProcessor._sourceName)).stringValue = jointNames[sourceIndex];
             if (arrayProperty.arraySize == 0)
             {
                 arrayProperty.InsertArrayElementAtIndex(0);
             }
 
-            arrayProperty.GetArrayElementAtIndex(0).FindPropertyRelative("Index").FindPropertyRelative("Index")
-                .intValue = targetIndex;
+            var targetJoint = arrayProperty.GetArrayElementAtIndex(0).FindPropertyRelative(nameof(TwistSkeletalProcessor.TwistData.Index));
+            targetJoint.FindPropertyRelative(nameof(TargetJointIndex.Index)).intValue = targetIndex;
+            targetJoint.FindPropertyRelative(nameof(TargetJointIndex.Name)).stringValue = jointNames[targetIndex];
             arrayProperty.GetArrayElementAtIndex(0).FindPropertyRelative("Weight").floatValue = 0.5f;
             EstimateTwistAxis(retargeter, property, sourceIndex, targetIndex);
             DestroyHandle(handle);

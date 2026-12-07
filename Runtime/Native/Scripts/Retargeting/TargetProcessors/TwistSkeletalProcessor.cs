@@ -22,10 +22,13 @@ namespace Meta.XR.Movement.Retargeting
         }
 
         [SerializeField]
-        private int _sourceIndex;
+        internal int _sourceIndex;
 
         [SerializeField]
-        private TwistData[] _targetData;
+        internal string _sourceName;
+
+        [SerializeField]
+        internal TwistData[] _targetData;
 
         [SerializeField]
         private Vector3 _twistForwardAxis;

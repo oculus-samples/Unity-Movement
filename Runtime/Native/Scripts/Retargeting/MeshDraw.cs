@@ -159,8 +159,9 @@ namespace Meta.XR.Movement.Retargeting
                 return;
             }
 
-            const int jointCount = (int)SkeletonData.FullBodyTrackingBoneId.End;
-            if (pose.Length < jointCount)
+            // The upper body joints are the first joints of the full body, with the same parents.
+            var jointCount = pose.Length;
+            if (jointCount > SkeletonData.ParentBoneId.Length)
             {
                 return;
             }

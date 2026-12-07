@@ -110,11 +110,11 @@ MonoBehaviour:
   _moveAxis: 1
   _lookAxis: 2
   _sprintButton: 131072
-  _speedFactor: 2.5
+  _speedFactor: 3.75
   _sprintSpeedFactor: 4.5
   _acceleration: 5
   _groundDamping: 40
-  _joystickThreshold: 0.25
+  _joystickThreshold: 0
 --- !u!114 &2218561895180544249
 MonoBehaviour:
   m_ObjectHideFlags: 0

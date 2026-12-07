@@ -404,6 +404,11 @@ namespace Meta.XR.Movement.Editor
                 SourceSkeleton = config.SourceSkeletonData.FillConfigInitParams(),
                 TargetSkeleton = config.TargetSkeletonData.FillConfigInitParams()
             };
+            // FillConfigInitParams leaves the blend shapes empty; keep the config's, or saving drops them.
+            if (GetBlendShapeNames(config.ConfigHandle, SkeletonType.TargetSkeleton, out var blendShapeNames))
+            {
+                initParams.TargetSkeleton.BlendShapeNames = blendShapeNames;
+            }
 
             var nativePose = new NativeArray<NativeTransform>(config.CurrentPose, Allocator.Temp);
             switch (config.Step)

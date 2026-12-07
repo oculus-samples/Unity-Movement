@@ -1,3 +1,37 @@
+## [210.0.0]
+
+## What's New
+- **Processor joints survive config changes**: Target processors (animation blending, CCD IK, hip pinning, twist) now save joint names along with their indices. If a regenerated retargeting config inserts or reorders joints, each processor finds its joints by name again. Use **Movement SDK → Record Processor Joint Names** to add names to existing characters whose indices are correct. Map validation now also reports joint pairs whose transform name doesn't match the config joint.
+- **Extended descriptions in the Project Setup Tool**: Movement SDK rules now explain what they check and why, in an expandable foldout. This requires a Meta XR Core SDK version that supports extended descriptions.
+- Movement PBR (Metallic and Specular) shaders now apply scene fog, like URP Lit.
+
+## What's Changed
+- **More accurate hand and finger retargeting**: Character finger joints now sit on the tracked finger joints, and finger bones point at the next joint, so the avatar's hands line up with the hand tracking overlay. The tracked-fingertip correction now applies to fingertips only and points them along their distal bones.
+- **Better finger auto-mapping**: Fingers are matched as whole fingers, so a thumb or pinky no longer maps one joint off. Each finger joint takes its position from a single source joint, which lets characters such as the High Fidelity (Realistic) character close a full fist. Finger helper joints, like those on MetaHuman rigs, are left off the mapping.
+- The Stylized character's hands now match the user's hand size, and its config was regenerated with the improved auto-mapping. The Realistic character's index fingertips now follow the tracked fingertips.
+- The networking samples now send every joint and face shape by leaving the send index lists empty, so they stay correct when a config changes. The `NetworkCharacterRetargeter` inspector fills the lists only when you press **Fill default send indices**.
+- In the AI Motion Synthesizer sample, the character's legs now step at the speed the character moves, starting from small stick pushes.
+- **Flat Hierarchy** now skips bones of prefab instances in Edit mode and logs one warning, instead of an error for every bone.
+
+## What's Fixed
+- Fixed twisted avatar hands in AI Motion Synthesizer after the user turns away from the synthesized motion, including with the AI Motion Synthesizer root alignment direction and the synthesized standing pose.
+- Fixed the character disappearing (NaN root scale) before body tracking provides a skeleton, and the AI Motion Synthesizer character snapping to the origin in Apply Root Motion mode before the first synthesized pose.
+- Fixed memory corruption when playing back a recording that contains both the body tracking and character poses.
+- Fixed the right hand's fingers looking shorter with "hands rotation only" when a config leaves a finger joint unmapped.
+- Fixed fingers twisting when source rotations are exactly 180° (quaternion w = 0).
+- Fixed joints with a child at the same position getting an arbitrary rotation during retargeting.
+- Fixed joint rotations drifting up to about 1.4° on clients with delta compression until the next full frame.
+- Fixed the Retargeting Editor dropping all blend shapes when it saves a config.
+- Fixed **Open Retargeting Configuration Editor** needing a second click on a character without a `Character Retargeter`.
+- Fixed **Debug Draw Skeleton** drawing nothing in Upper Body mode.
+- Fixed A2E face retargeters without a weights provider throwing a `NullReferenceException` every frame. They now log one error that explains how to fix it.
+- Fixed `RecalculateNormals` changing the culling mask of cameras in prefab assets such as `OVRCameraRig.prefab`.
+- Fixed Movement PBR materials receiving only the main light in URP Forward+.
+- Fixed "EyeTrack GetEyeGazeInteractionState failed" being logged every frame on runtimes without eye gaze interaction.
+- Fixed a false "Project is missing package com.meta.xr.sdk.interaction.ovr" error when Interaction SDK comes through the Meta XR All-in-One SDK.
+- Fixed the avatar in the Locomotion sample leaving the player when walking into the upper-floor railing.
+- Fixed the countdown ring in the Body Tracking for Fitness sample showing before the Record Pose countdown starts.
+
 ## [209.0.0]
 
 ## What's New

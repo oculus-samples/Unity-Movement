@@ -475,6 +475,24 @@ namespace Meta.XR.Movement.Retargeting
         /// <param name="manifestation">The manifestation.</param>
         public void UpdateSourceReferencePose(NativeArray<NativeTransform> sourcePose, string manifestation)
         {
+            // Retarget from source t-pose to get scaling. A t-pose that can't be retargeted (e.g. an empty one
+            // while the tracker has no skeleton yet) leaves the previous reference pose and scale in place.
+            if (!RetargetFromSourceFrameData(
+                    NativeHandle,
+                    RetargetingBehaviorInfo.DefaultRetargetingSettingsForMSDK(),
+                    sourcePose,
+                    ref _targetReferencePose,
+                    manifestation) ||
+                !ConvertJointPose(NativeHandle,
+                    SkeletonType.TargetSkeleton,
+                    JointRelativeSpaceType.RootOriginRelativeSpace,
+                    JointRelativeSpaceType.LocalSpaceScaled,
+                    _targetReferencePose,
+                    out var jointPoseWithScale))
+            {
+                return;
+            }
+
             // If manifestation caused a change in the pose size, resize source reference pose.
             if (SourceReferencePose.Length != sourcePose.Length)
             {
@@ -484,20 +502,6 @@ namespace Meta.XR.Movement.Retargeting
 
             // Save the source reference pose.
             SourceReferencePose.CopyFrom(sourcePose);
-
-            // Retarget from source t-pose to get scaling.
-            RetargetFromSourceFrameData(
-                NativeHandle,
-                RetargetingBehaviorInfo.DefaultRetargetingSettingsForMSDK(),
-                sourcePose,
-                ref _targetReferencePose,
-                manifestation);
-            ConvertJointPose(NativeHandle,
-                SkeletonType.TargetSkeleton,
-                JointRelativeSpaceType.RootOriginRelativeSpace,
-                JointRelativeSpaceType.LocalSpaceScaled,
-                _targetReferencePose,
-                out var jointPoseWithScale);
 
             // Scale is uniform.
             _currentScale = jointPoseWithScale[0].Scale.x;

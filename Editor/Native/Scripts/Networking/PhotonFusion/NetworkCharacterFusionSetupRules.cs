@@ -13,6 +13,13 @@ namespace Meta.XR.Movement.Networking.Fusion.Editor
     {
         private const string _fusionAssemblyName = "Meta.XR.Movement.Networking.Fusion";
 
+        private const string NetworkedCharacterFusionAssemblyDescription =
+            "Photon Fusion only generates networking code for assemblies listed in AssembliesToWeave, and the " +
+            "Movement SDK's networking code lives in Meta.XR.Movement.Networking.Fusion; without it, the " +
+            "Networked Retargeted Character won't replicate. This rule applies when the Movement SDK's " +
+            "Fusion 2 integration and Fusion weaver are enabled. Click Apply to add the assembly to " +
+            "AssembliesToWeave in the Fusion Network Project Config.";
+
         static NetworkCharacterFusionSetupRules()
         {
             OVRProjectSetup.AddTask(
@@ -20,6 +27,9 @@ namespace Meta.XR.Movement.Networking.Fusion.Editor
                 group: OVRProjectSetup.TaskGroup.Features,
                 isDone: _ =>
                     NetworkProjectConfig.Global.AssembliesToWeave.Contains(_fusionAssemblyName),
+#if META_XR_CORE_PST_EXTENDED_DESCRIPTIONS
+                extendedDescription: NetworkedCharacterFusionAssemblyDescription,
+#endif
                 message:
                 "When using the Networked Retargeted Character Fusion Block in your project it's required to add the assembly to Fusion AssembliesToWeave",
                 fix: _ =>

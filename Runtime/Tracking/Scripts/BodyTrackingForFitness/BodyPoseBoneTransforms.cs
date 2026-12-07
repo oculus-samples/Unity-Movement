@@ -244,14 +244,29 @@ namespace Meta.XR.Movement.BodyTrackingForFitness
             switch (ParentHierarchy)
             {
                 case TransformHierarchy.FlatHierarchy:
+                    bool skippedPrefabBones = false;
                     for (int i = 0; i < _boneTransforms.Length; ++i)
                     {
                         Transform bone = _boneTransforms[i];
-                        if (bone == null)
+                        if (bone == null || bone.parent == BoneContainer)
                         {
                             continue;
                         }
+#if UNITY_EDITOR
+                        // Unity can't re-parent objects inside a prefab instance in edit mode.
+                        if (!Application.isPlaying && UnityEditor.PrefabUtility.IsPartOfPrefabInstance(bone))
+                        {
+                            skippedPrefabBones = true;
+                            continue;
+                        }
+#endif
                         bone.SetParent(BoneContainer);
+                    }
+                    if (skippedPrefabBones)
+                    {
+                        Debug.LogWarning($"{name}: {nameof(TransformHierarchy.FlatHierarchy)} can't re-parent " +
+                                         "the bones of a prefab instance in edit mode. It will apply in play " +
+                                         "mode, or unpack the prefab to apply it now.", this);
                     }
                     break;
                 case TransformHierarchy.TreeHierarchy:

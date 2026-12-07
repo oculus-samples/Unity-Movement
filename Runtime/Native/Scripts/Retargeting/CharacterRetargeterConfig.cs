@@ -11,24 +11,33 @@ using static Meta.XR.Movement.MSDKUtility;
 namespace Meta.XR.Movement.Retargeting
 {
     /// <summary>
-    /// The joint index that is represented as a name by the character retargeter config.
+    /// A joint of the target skeleton in the character retargeter config.
     /// </summary>
     [Serializable]
     public struct TargetJointIndex : IComparable
     {
         /// <summary>
-        /// The index of the target joint.
+        /// The index of the target joint in the config's joint list.
         /// </summary>
         [SerializeField]
         public int Index;
+
+        // Name of the joint at Index, to find it again if the config is regenerated
+        [SerializeField]
+        internal string Name;
 
         /// <summary>
         /// Create a target joint index.
         /// </summary>
         /// <param name="index">The index value</param>
-        public TargetJointIndex(int index)
+        public TargetJointIndex(int index) : this(index, null)
+        {
+        }
+
+        internal TargetJointIndex(int index, string name)
         {
             Index = index;
+            Name = name;
         }
 
         /// <summary>
@@ -55,6 +64,18 @@ namespace Meta.XR.Movement.Retargeting
         public bool Equals(TargetJointIndex other)
         {
             return Index == other.Index;
+        }
+
+        /// <inheritdoc />
+        public override bool Equals(object obj)
+        {
+            return obj is TargetJointIndex other && Equals(other);
+        }
+
+        /// <inheritdoc />
+        public override int GetHashCode()
+        {
+            return Index.GetHashCode();
         }
 
         /// <summary>
@@ -416,6 +437,27 @@ namespace Meta.XR.Movement.Retargeting
                     if (skeletonInfo.JointCount != _jointPairs.Length)
                     {
                         ValidationErrors.Add($"Configuration specifies {skeletonInfo.JointCount} joints but {_jointPairs.Length} joint pairs are mapped. Use the 'Map' button to remap the joints.");
+                    }
+                    else
+                    {
+                        // Map pairs joints by name, except the root, which is the character's root object.
+                        MSDKUtility.GetJointNames(handle, MSDKUtility.SkeletonType.TargetSkeleton, out var jointNames);
+                        MSDKUtility.GetJointIndexByKnownJointType(handle, MSDKUtility.SkeletonType.TargetSkeleton,
+                            MSDKUtility.KnownJointType.Root, out var rootIndex);
+                        List<string> misplaced = null;
+                        for (var i = 0; i < jointNames.Length && i < _jointPairs.Length; i++)
+                        {
+                            var joint = _jointPairs[i].Joint;
+                            if (i != rootIndex && joint != null && joint.name != jointNames[i])
+                            {
+                                (misplaced ??= new List<string>()).Add($"{i}: {joint.name} instead of {jointNames[i]}");
+                            }
+                        }
+
+                        if (misplaced != null)
+                        {
+                            ValidationErrors.Add($"Joint pairs don't match the configuration's joints ({string.Join(", ", misplaced)}). Use the 'Map' button to remap the joints.");
+                        }
                     }
 
                     MSDKUtility.DestroyHandle(handle);
