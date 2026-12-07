@@ -1,5 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
 
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -66,6 +67,13 @@ namespace Meta.XR.Movement.FaceTracking.Samples
 
         private void Awake()
         {
+            if (_weightsProvider == null)
+            {
+                Debug.LogError($"{nameof(FaceRetargeterComponent)} on '{name}' has no Weights Provider, so the face " +
+                               "won't move. Add an OVRWeightsProvider that references the scene's OVRFaceExpressions, " +
+                               "and assign it to Weights Provider in the Inspector.", this);
+            }
+
             EnsureInitialized();
         }
 
@@ -73,6 +81,10 @@ namespace Meta.XR.Movement.FaceTracking.Samples
         public override string[] GetWeightNames()
         {
             EnsureInitialized();
+            if (!IsValid)
+            {
+                return Array.Empty<string>();
+            }
 
             return _outputSignals ??= _retargeter.OutputSignals.ToArray();
         }
@@ -101,10 +113,7 @@ namespace Meta.XR.Movement.FaceTracking.Samples
 
         private void EnsureInitialized()
         {
-            if (_retargeter != null) return;
-
-            // Setup weights provider
-            Debug.Assert(_weightsProvider != null);
+            if (_retargeter != null || _weightsProvider == null) return;
 
             var retargeterConfigContent = "";
 

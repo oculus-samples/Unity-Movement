@@ -93,7 +93,7 @@ namespace Meta.XR.Movement.Retargeting.Editor
             if (config.HasValidationErrors)
             {
                 EditorGUILayout.HelpBox(
-                    "Joint count mismatch detected. Click 'Map' to automatically remap joints to match the configuration.",
+                    "The joint pairs don't match the configuration. Click 'Map' to automatically remap joints to match the configuration.",
                     MessageType.Warning);
             }
 

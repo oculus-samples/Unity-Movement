@@ -245,6 +245,7 @@ namespace Meta.XR.Movement.Retargeting
         private HandBodyJointPair[] _jointPairsLeft;
         private HandBodyJointPair[] _jointPairsRight;
         private IHand _iHandLeft, _iHandRight;
+        private MetaSourceDataProvider _sourceDataProvider;
 #endif
 
 
@@ -252,6 +253,7 @@ namespace Meta.XR.Movement.Retargeting
         public override void Initialize(CharacterRetargeter characterRetargeter)
         {
 #if ISDK_DEFINED
+            _sourceDataProvider = characterRetargeter.GetComponent<MetaSourceDataProvider>();
             SetupHand(_leftHand, out _iHandLeft, out _jointPairsLeft);
             SetupHand(_rightHand, out _iHandRight, out _jointPairsRight);
 #endif
@@ -261,8 +263,11 @@ namespace Meta.XR.Movement.Retargeting
         public override void ProcessSkeleton(NativeArray<NativeTransform> trackerPoses)
         {
 #if ISDK_DEFINED
-            AdjustBodyPosesBasedOnHand(_iHandLeft, _jointPairsLeft, trackerPoses);
-            AdjustBodyPosesBasedOnHand(_iHandRight, _jointPairsRight, trackerPoses);
+            // ISDK reports world poses; bring them into the space of the body joints, which the AI Motion
+            // Synthesizer gives relative to the user's root.
+            var origin = _sourceDataProvider != null ? _sourceDataProvider.SkeletonPoseOrigin : Pose.identity;
+            AdjustBodyPosesBasedOnHand(_iHandLeft, _jointPairsLeft, trackerPoses, origin);
+            AdjustBodyPosesBasedOnHand(_iHandRight, _jointPairsRight, trackerPoses, origin);
 #endif
         }
 
@@ -298,7 +303,8 @@ namespace Meta.XR.Movement.Retargeting
         private void AdjustBodyPosesBasedOnHand(
             IHand handInterface,
             HandBodyJointPair[] jointPairs,
-            NativeArray<NativeTransform> trackerPoses)
+            NativeArray<NativeTransform> trackerPoses,
+            Pose origin)
         {
             if (Weight <= 0.0f || handInterface is not { IsTrackedDataValid: true } ||
                 jointPairs is not { Length: > 0 } || trackerPoses.Length == 0)
@@ -313,6 +319,7 @@ namespace Meta.XR.Movement.Retargeting
                     handInterface,
                     jointPairs,
                     trackerPoses,
+                    origin,
                     maxWristDisplacement,
                     out var wristBodyJointId,
                     out var isdkWristPose,
@@ -351,11 +358,7 @@ namespace Meta.XR.Movement.Retargeting
                 {
                     iSDKPose = isdkWristPose;
                 }
-                else if (!SkeletonUtilities.GetInteractionHandJointWorldPose(
-                             handInterface,
-                             pair.HandJointID,
-                             pair.BodyJointID,
-                             out iSDKPose))
+                else if (!TryGetHandJointPose(handInterface, pair, origin, out iSDKPose))
                 {
                     trackerPoses[joint] = bone;
                     continue;
@@ -381,6 +384,7 @@ namespace Meta.XR.Movement.Retargeting
             IHand handInterface,
             HandBodyJointPair[] jointPairs,
             NativeArray<NativeTransform> trackerPoses,
+            Pose origin,
             float maxWristDisplacement,
             out BodyJointId wristBodyJointId,
             out Pose isdkWristPose,
@@ -415,11 +419,7 @@ namespace Meta.XR.Movement.Retargeting
             }
 
             var bodyWristPosition = trackerPoses[bodyJointIndex].Position;
-            if (SkeletonUtilities.GetInteractionHandJointWorldPose(
-                    handInterface,
-                    wristPair.HandJointID,
-                    wristPair.BodyJointID,
-                    out isdkWristPose))
+            if (TryGetHandJointPose(handInterface, wristPair, origin, out isdkWristPose))
             {
                 var targetWristPosition = Vector3.MoveTowards(
                     bodyWristPosition,
@@ -430,6 +430,20 @@ namespace Meta.XR.Movement.Retargeting
             }
 
             return false;
+        }
+
+        private static bool TryGetHandJointPose(IHand handInterface, HandBodyJointPair pair, Pose origin, out Pose pose)
+        {
+            if (!SkeletonUtilities.GetInteractionHandJointWorldPose(
+                    handInterface, pair.HandJointID, pair.BodyJointID, out var worldPose))
+            {
+                pose = default;
+                return false;
+            }
+
+            var toOrigin = Quaternion.Inverse(origin.rotation);
+            pose = new Pose(toOrigin * (worldPose.position - origin.position), toOrigin * worldPose.rotation);
+            return true;
         }
 #endif
     }

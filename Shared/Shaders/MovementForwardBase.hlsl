@@ -108,6 +108,32 @@ VertexOutputBaseMovement VertexForwardBase(VertexInputMovement v, uint vid : SV_
     return output;
 }
 
+// URP 17.0 (Unity 6.0) calls the Forward+ light loop USE_FORWARD_PLUS, later versions
+// USE_CLUSTER_LIGHT_LOOP.
+#if defined(USE_CLUSTER_LIGHT_LOOP)
+#define MOVEMENT_CLUSTER_LIGHT_LOOP USE_CLUSTER_LIGHT_LOOP
+#define MOVEMENT_CLUSTER_LIGHT_LOOP_SUBTRACTIVE_LIGHT_CHECK CLUSTER_LIGHT_LOOP_SUBTRACTIVE_LIGHT_CHECK
+#else
+#define MOVEMENT_CLUSTER_LIGHT_LOOP USE_FORWARD_PLUS
+#define MOVEMENT_CLUSTER_LIGHT_LOOP_SUBTRACTIVE_LIGHT_CHECK FORWARD_PLUS_SUBTRACTIVE_LIGHT_CHECK
+#endif
+
+half4 AdditionalLightBRDF(FragmentCommonData fragData, Light light)
+{
+    UnityLight unityLight;
+    unityLight.color = light.color * (light.distanceAttenuation * light.shadowAttenuation);
+    unityLight.dir = light.direction;
+    UnityIndirect unityIndirect;
+    unityIndirect.diffuse = half3(0, 0, 0);
+    unityIndirect.specular = half3(0, 0, 0);
+
+    return UnityBRDFModifiedGGX(
+        fragData.diffColor, fragData.specColor,
+        fragData.oneMinusReflectivity,
+        fragData.smoothness, fragData.normalWorld,
+        -fragData.eyeVec, unityLight, unityIndirect);
+}
+
 // Based on fragForwardBaseInternal in UnityStandardCore
 half4 FragmentForwardBase(VertexOutputBaseMovement input) : SV_Target
 {
@@ -153,29 +179,29 @@ half4 FragmentForwardBase(VertexOutputBaseMovement input) : SV_Target
         fragData.smoothness, fragData.normalWorld,
         -fragData.eyeVec, mainUnityLight, indirect);
 
+    // Forward+ has no per-object light list: LIGHT_LOOP_BEGIN walks the lights of this pixel's
+    // cluster, found from inputData, and directional lights other than the main one come first.
+    InputData inputData = (InputData)0;
+    inputData.positionWS = inWorldPos;
+    inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.pos);
     uint pixelLightCount = GetAdditionalLightsCount();
-    for (uint lightIndex = 0u; lightIndex < pixelLightCount; ++lightIndex)
+#if MOVEMENT_CLUSTER_LIGHT_LOOP
+    [loop] for (uint lightIndex = 0; lightIndex < min(URP_FP_DIRECTIONAL_LIGHTS_COUNT, MAX_VISIBLE_LIGHTS); lightIndex++)
     {
-      Light light = GetAdditionalLight(lightIndex, inWorldPos, shadowMask);
-
-      UnityLight unityLight;
-      unityLight.color = light.color * (light.distanceAttenuation * light.shadowAttenuation);
-      unityLight.dir = light.direction;
-      UnityIndirect unityIndirect;
-      unityIndirect.diffuse = half3(0, 0, 0);
-      unityIndirect.specular = half3(0, 0, 0);
-
-      color += UnityBRDFModifiedGGX(
-        fragData.diffColor, fragData.specColor,
-        fragData.oneMinusReflectivity,
-        fragData.smoothness, fragData.normalWorld,
-        -fragData.eyeVec, unityLight, unityIndirect);
+      MOVEMENT_CLUSTER_LIGHT_LOOP_SUBTRACTIVE_LIGHT_CHECK
+      color += AdditionalLightBRDF(fragData, GetAdditionalLight(lightIndex, inWorldPos, shadowMask));
     }
+#endif
+    LIGHT_LOOP_BEGIN(pixelLightCount)
+      color += AdditionalLightBRDF(fragData, GetAdditionalLight(lightIndex, inWorldPos, shadowMask));
+    LIGHT_LOOP_END
 
 #ifdef _EMISSION
     color.rgb += _EmissionStrength *
         SAMPLE_TEXTURE2D(_EmissionMap, sampler_EmissionMap, inputUV).rgb * _EmissionColor.rgb;
 #endif
+
+    color.rgb = MixFog(color.rgb, input.fogFactorAndVertexLight.x);
 
 #if defined(_ALPHABLEND_ON) || defined(_ALPHAPREMULTIPLY_ON)
     color.a = fragData.alpha;

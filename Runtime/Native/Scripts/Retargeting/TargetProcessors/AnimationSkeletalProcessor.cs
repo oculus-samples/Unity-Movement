@@ -26,7 +26,7 @@ namespace Meta.XR.Movement.Retargeting
             public int HipsIndex;
 
             [ReadOnly]
-            public NativeArray<TargetJointIndex> BlendIndices;
+            public NativeArray<int> BlendIndices;
 
             [ReadOnly]
             public NativeArray<MSDKUtility.NativeTransform> SourcePose;
@@ -39,7 +39,7 @@ namespace Meta.XR.Movement.Retargeting
                 var isHips = false;
                 for (var i = 0; i < BlendIndices.Length; i++)
                 {
-                    if (BlendIndices[i].Index != HipsIndex)
+                    if (BlendIndices[i] != HipsIndex)
                     {
                         continue;
                     }
@@ -86,11 +86,11 @@ namespace Meta.XR.Movement.Retargeting
         }
 
         [SerializeField]
-        private TargetJointIndex[] _animBlendIndices;
+        internal TargetJointIndex[] _animBlendIndices;
 
         private int _rootJointIndex;
         private int _hipsJointIndex;
-        private NativeArray<TargetJointIndex> _nativeBlendIndices;
+        private NativeArray<int> _nativeBlendIndices;
 
         /// <inheritdoc />
         public override void Initialize(CharacterRetargeter retargeter)
@@ -101,7 +101,11 @@ namespace Meta.XR.Movement.Retargeting
             MSDKUtility.GetJointIndexByKnownJointType(retargeter.RetargetingHandle,
                 MSDKUtility.SkeletonType.TargetSkeleton, MSDKUtility.KnownJointType.Hips,
                 out _hipsJointIndex);
-            _nativeBlendIndices = new NativeArray<TargetJointIndex>(_animBlendIndices, Allocator.Persistent);
+            _nativeBlendIndices = new NativeArray<int>(_animBlendIndices.Length, Allocator.Persistent);
+            for (var i = 0; i < _animBlendIndices.Length; i++)
+            {
+                _nativeBlendIndices[i] = _animBlendIndices[i];
+            }
         }
 
         /// <inheritdoc />

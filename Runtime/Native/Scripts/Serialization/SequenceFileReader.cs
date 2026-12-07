@@ -163,8 +163,6 @@ namespace Meta.XR.Movement.Recording
             var deserializedSnapshotData = new DeserializedSnapshotData
             {
                 DataVersion = _playbackManager.DataVersion,
-                TargetSkeletonPose = new NativeArray<NativeTransform>(1, Allocator.Temp),
-                FacePose = new NativeArray<float>(1, Allocator.Temp),
                 SourceSkeletonPose = _deserSourcePose,
                 BindPose = bindPose
             };
