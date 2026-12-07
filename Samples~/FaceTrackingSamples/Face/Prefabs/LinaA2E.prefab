@@ -224,7 +224,7 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: -4358625344788043301, guid: 979c359199d8d3c4095ae3c05ad730c6, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 51b2e787ca70fce4397464e0966fa8af, type: 2}
     - target: {fileID: -4019528200609998693, guid: 979c359199d8d3c4095ae3c05ad730c6, type: 3}
@@ -268,11 +268,11 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: -1789070195189102327, guid: 979c359199d8d3c4095ae3c05ad730c6, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f1e72d27dda36a74b94d3c7f6ce88ec1, type: 2}
     - target: {fileID: -1789070195189102327, guid: 979c359199d8d3c4095ae3c05ad730c6, type: 3}
-      propertyPath: m_Materials.Array.data[2]
+      propertyPath: 'm_Materials.Array.data[2]'
       value: 
       objectReference: {fileID: 2100000, guid: ed1e275c3f6141046a3c8d124e924674, type: 2}
     - target: {fileID: -1654075460963305211, guid: 979c359199d8d3c4095ae3c05ad730c6, type: 3}
@@ -372,7 +372,7 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1327509918477988665, guid: 979c359199d8d3c4095ae3c05ad730c6, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f1e72d27dda36a74b94d3c7f6ce88ec1, type: 2}
     - target: {fileID: 1338686176135294620, guid: 979c359199d8d3c4095ae3c05ad730c6, type: 3}
@@ -472,11 +472,11 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5589234617479792998, guid: 979c359199d8d3c4095ae3c05ad730c6, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f1e72d27dda36a74b94d3c7f6ce88ec1, type: 2}
     - target: {fileID: 5589234617479792998, guid: 979c359199d8d3c4095ae3c05ad730c6, type: 3}
-      propertyPath: m_Materials.Array.data[2]
+      propertyPath: 'm_Materials.Array.data[2]'
       value: 
       objectReference: {fileID: 2100000, guid: ed1e275c3f6141046a3c8d124e924674, type: 2}
     - target: {fileID: 5625034782739049536, guid: 979c359199d8d3c4095ae3c05ad730c6, type: 3}
@@ -520,7 +520,7 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 7595631952452264022, guid: 979c359199d8d3c4095ae3c05ad730c6, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 2c2a48ff025180245b97ee53033577af, type: 2}
     - target: {fileID: 7616546876213642243, guid: 979c359199d8d3c4095ae3c05ad730c6, type: 3}
@@ -903,6 +903,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _providedSkeletonType: 1
   _validBodyTrackingDelay: 0.25
+  _debugDrawSkeleton: 0
+  _debugSkeletonColor: {r: 1, g: 1, b: 1, a: 1}
+  _enableAIMotionSynthesizer: 0
+  _aiMotionSynthesizerConfig:
+    Config: {fileID: 0}
+    ModelAsset: {fileID: 0}
+    GuidanceAsset: {fileID: 0}
+    InputProvider: {fileID: 0}
+    RootMotionMode: 1
+    ReferenceTransform: {fileID: 0}
+    EnableSynthesizedStandingPose: 0
+    UpperBodySource: 0
+    LowerBodySource: 1
+    RootAlignmentDirection: 0
+    BlendMode: 1
+    BlendFactor: 0
+    ManualVelocity: {x: 0, y: 0, z: 0}
+    ManualDirection: {x: 0, y: 0, z: 1}
+    BlendInTime: 0.25
+    BlendOutTime: 1
+    DebugDrawAIMotionSynthesizer: 0
+    DebugAIMotionSynthesizerColor: {r: 0, g: 0, b: 1, a: 1}
 --- !u!114 &6305819818428065044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1112,12 +1134,17 @@ MonoBehaviour:
   - Joint: {fileID: 6657853799083086505}
     ParentJoint: {fileID: 4220281637897174587}
   _shapePoseData: []
+  _maxFaceshapeValue: 100
   _debugDrawSourceSkeleton: 0
   _debugDrawSourceSkeletonColor: {r: 1, g: 1, b: 1, a: 1}
   _debugDrawTargetSkeleton: 0
   _debugDrawTargetSkeletonColor: {r: 0, g: 1, b: 0, a: 1}
   _debugDrawInvalidTargetSkeletonColor: {r: 1, g: 0, b: 0, a: 1}
   _debugDrawInvalidSourceSkeletonColor: {r: 1, g: 0, b: 1, a: 1}
+  _debugDrawSourceTPose: 0
+  _debugDrawSourceTPoseColor: {r: 0, g: 0.5, b: 1, a: 1}
+  _debugDrawTargetTPose: 0
+  _debugDrawTargetTPoseColor: {r: 1, g: 0.5, b: 0, a: 1}
   _skeletonRetargeter:
     HipsScale: {x: 0, y: 0, z: 0}
     _retargetingBehavior: 1

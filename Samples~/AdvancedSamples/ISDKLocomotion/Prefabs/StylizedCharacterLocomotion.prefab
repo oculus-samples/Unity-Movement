@@ -73,335 +73,27 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._currentProcessorType
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._currentProcessorType
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._currentProcessorType
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._currentProcessorType
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
       propertyPath: _sourceProcessorContainers.Array.data[0]._isdkProcessor._weight
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[0]._twistProcessor._weight
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[1]._twistProcessor._weight
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._twistProcessor._weight
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._twistProcessor._weight
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._twistProcessor._weight
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._twistProcessor._weight
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._animationProcessor._weight
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._animationProcessor._weight
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._twoBoneIKProcessor._weight
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._twoBoneIKProcessor._weight
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[0]._locomotionProcessor._weight
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[0]._twistProcessor._sourceIndex
-      value: 37
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
       propertyPath: _targetProcessorContainers.Array.data[1]._locomotionProcessor._weight
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[1]._twistProcessor._sourceIndex
-      value: 37
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._locomotionProcessor._weight
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._twistProcessor._sourceIndex
-      value: 37
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._locomotionProcessor._weight
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._twistProcessor._sourceIndex
-      value: 37
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._locomotionProcessor._weight
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._twistProcessor._sourceIndex
-      value: 37
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._locomotionProcessor._weight
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._twistProcessor._sourceIndex
-      value: 37
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._twoBoneIKProcessor._endJoint
-      value: 
-      objectReference: {fileID: 2758418036189802697}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._twoBoneIKProcessor._midJoint
-      value: 
-      objectReference: {fileID: 2490155126301516537}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._twoBoneIKProcessor._endJoint
-      value: 
-      objectReference: {fileID: 3354434220021186841}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._twoBoneIKProcessor._midJoint
-      value: 
-      objectReference: {fileID: 8527341980071683039}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[0]._locomotionProcessor._animator
-      value: 
-      objectReference: {fileID: 1847225715797833676}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[0]._twistProcessor._twistUpAxis.x
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
       propertyPath: _targetProcessorContainers.Array.data[1]._locomotionProcessor._animator
       value: 
       objectReference: {fileID: 1847225715797833676}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[1]._twistProcessor._twistUpAxis.x
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._locomotionProcessor._animator
-      value: 
-      objectReference: {fileID: 1847225715797833676}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._twistProcessor._twistUpAxis.x
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._locomotionProcessor._animator
-      value: 
-      objectReference: {fileID: 1847225715797833676}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._twistProcessor._twistUpAxis.x
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._locomotionProcessor._animator
-      value: 
-      objectReference: {fileID: 1847225715797833676}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._twistProcessor._twistUpAxis.x
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._twoBoneIKProcessor._rootJoint
-      value: 
-      objectReference: {fileID: 6393057058385524781}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._twoBoneIKProcessor._threshold
-      value: 0.01
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._locomotionProcessor._animator
-      value: 
-      objectReference: {fileID: 1847225715797833676}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._twistProcessor._twistUpAxis.x
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._twoBoneIKProcessor._rootJoint
-      value: 
-      objectReference: {fileID: 2867530350735831036}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._twoBoneIKProcessor._threshold
-      value: 0.01
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._twoBoneIKProcessor._iterations
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._twoBoneIKProcessor._iterations
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._locomotionProcessor._decaySpeed
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._locomotionProcessor._decaySpeed
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._locomotionProcessor._decaySpeed
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._locomotionProcessor._decaySpeed
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
       propertyPath: _sourceProcessorContainers.Array.data[0]._isdkProcessor._isFoldoutExpanded
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[0]._twistProcessor._isFoldoutExpanded
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[1]._twistProcessor._isFoldoutExpanded
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[0]._twistProcessor._twistForwardAxis.y
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[1]._twistProcessor._twistForwardAxis.y
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._locomotionProcessor._rotationSpeed
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._twistProcessor._twistForwardAxis.y
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._locomotionProcessor._movementSpeed
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._locomotionProcessor._rotationSpeed
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._twistProcessor._twistForwardAxis.y
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._locomotionProcessor._rotationSpeed
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._twistProcessor._twistForwardAxis.y
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._locomotionProcessor._rotationSpeed
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._twistProcessor._twistForwardAxis.y
-      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
       propertyPath: _targetProcessorContainers.Array.data[1]._locomotionProcessor._animationSpeed
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[1]._locomotionSkeletalProcessor._weight
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._locomotionSkeletalProcessor._weight
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._locomotionProcessor._animationSpeed
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
       propertyPath: _targetProcessorContainers.Array.data[0]._animationProcessor._isFoldoutExpanded
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[0]._twistProcessor._targetData.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[1]._twistProcessor._targetData.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._animationProcessor._isFoldoutExpanded
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._locomotionProcessor._translationSpeed
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._twistProcessor._targetData.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._locomotionProcessor._translationSpeed
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._twistProcessor._targetData.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._locomotionProcessor._translationSpeed
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._twistProcessor._targetData.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._locomotionProcessor._translationSpeed
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._twistProcessor._targetData.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
@@ -413,208 +105,52 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._locomotionProcessor._isFoldoutExpanded
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[0]._hipPinningProcessor._hipPinningThreshold
-      value: 0.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[1]._hipPinningProcessor._hipPinningThreshold
-      value: 0.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._hipPinningProcessor._hipPinningThreshold
-      value: 0.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._hipPinningProcessor._hipPinningThreshold
-      value: 0.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._hipPinningProcessor._hipPinningThreshold
-      value: 0.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._hipPinningProcessor._hipPinningThreshold
-      value: 0.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[0]._locomotionProcessor._animatorVerticalParam
-      value: Vertical
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
       propertyPath: _targetProcessorContainers.Array.data[1]._locomotionProcessor._animatorVerticalParam
       value: Vertical
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[1]._locomotionSkeletalProcessor._rotationSpeed
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._locomotionProcessor._animatorTurnLeftParam
-      value: TurnLeft
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._locomotionProcessor._animatorVerticalParam
-      value: Vertical
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._locomotionSkeletalProcessor._rotationSpeed
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._locomotionProcessor._animatorTurnLeftParam
-      value: TurnLeft
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._locomotionProcessor._animatorVerticalParam
-      value: Vertical
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._locomotionProcessor._animatorVerticalParam
-      value: Vertical
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._locomotionProcessor._animatorVerticalParam
-      value: Vertical
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._locomotionProcessor._animatorTurnRightParam
-      value: TurnRight
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._locomotionProcessor._animatorTurnRightParam
-      value: TurnRight
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._locomotionProcessor._decayDistanceThreshold
-      value: 0.25
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[0]._locomotionProcessor._animatorHorizontalParam
-      value: Horizontal
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
       propertyPath: _targetProcessorContainers.Array.data[1]._locomotionProcessor._animatorHorizontalParam
       value: Horizontal
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._locomotionProcessor._animatorHorizontalParam
-      value: Horizontal
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._locomotionProcessor._animatorHorizontalParam
-      value: Horizontal
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._locomotionProcessor._animatorHorizontalParam
-      value: Horizontal
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._locomotionProcessor._animatorHorizontalParam
-      value: Horizontal
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[1]._locomotionSkeletalProcessor._translationSpeed
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._locomotionSkeletalProcessor._translationSpeed
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
       propertyPath: _targetProcessorContainers.Array.data[0]._animationProcessor._animBlendIndices.Array.size
       value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[0]._twistProcessor._targetData.Array.data[0].Weight
-      value: 0.5
+      propertyPath: _targetProcessorContainers.Array.data[0]._animationProcessor._animBlendIndices.Array.data[0].Name
+      value: Hips
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[1]._twistProcessor._targetData.Array.data[0].Weight
-      value: 0.5
+      propertyPath: _targetProcessorContainers.Array.data[0]._animationProcessor._animBlendIndices.Array.data[1].Name
+      value: Left_UpperLeg
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._animationProcessor._animBlendIndices.Array.size
-      value: 9
+      propertyPath: _targetProcessorContainers.Array.data[0]._animationProcessor._animBlendIndices.Array.data[2].Name
+      value: Left_LowerLeg
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._twistProcessor._targetData.Array.data[0].Weight
-      value: 0.5
+      propertyPath: _targetProcessorContainers.Array.data[0]._animationProcessor._animBlendIndices.Array.data[3].Name
+      value: Left_Foot
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._animationProcessor._animBlendIndices.Array.size
-      value: 0
+      propertyPath: _targetProcessorContainers.Array.data[0]._animationProcessor._animBlendIndices.Array.data[4].Name
+      value: Left_Toes
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._twistProcessor._targetData.Array.data[0].Weight
-      value: 0.5
+      propertyPath: _targetProcessorContainers.Array.data[0]._animationProcessor._animBlendIndices.Array.data[5].Name
+      value: Right_UpperLeg
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._twistProcessor._targetData.Array.data[0].Weight
-      value: 0.5
+      propertyPath: _targetProcessorContainers.Array.data[0]._animationProcessor._animBlendIndices.Array.data[6].Name
+      value: Right_LowerLeg
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._twistProcessor._targetData.Array.data[0].Weight
-      value: 0.5
+      propertyPath: _targetProcessorContainers.Array.data[0]._animationProcessor._animBlendIndices.Array.data[7].Name
+      value: Right_Foot
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[1]._locomotionSkeletalProcessor._animatorTurnLeftParam
-      value: TurnLeft
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[1]._locomotionSkeletalProcessor._animatorVerticalParam
-      value: Vertical
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._locomotionSkeletalProcessor._animatorTurnLeftParam
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._locomotionSkeletalProcessor._animatorVerticalParam
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[1]._locomotionSkeletalProcessor._animatorTurnRightParam
-      value: TurnRight
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._locomotionSkeletalProcessor._animatorTurnRightParam
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[0]._twistProcessor._targetData.Array.data[0].Index.Index
-      value: 36
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[1]._locomotionSkeletalProcessor._animatorHorizontalParam
-      value: Horizontal
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[1]._twistProcessor._targetData.Array.data[0].Index.Index
-      value: 36
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._locomotionSkeletalProcessor._animatorHorizontalParam
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._twistProcessor._targetData.Array.data[0].Index.Index
-      value: 36
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._twistProcessor._targetData.Array.data[0].Index.Index
-      value: 36
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[4]._twistProcessor._targetData.Array.data[0].Index.Index
-      value: 36
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[5]._twistProcessor._targetData.Array.data[0].Index.Index
-      value: 36
+      propertyPath: _targetProcessorContainers.Array.data[0]._animationProcessor._animBlendIndices.Array.data[8].Name
+      value: Right_Toes
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
       propertyPath: _targetProcessorContainers.Array.data[0]._animationProcessor._animBlendIndices.Array.data[0].Index
@@ -638,91 +174,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
       propertyPath: _targetProcessorContainers.Array.data[0]._animationProcessor._animBlendIndices.Array.data[5].Index
-      value: 6
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
       propertyPath: _targetProcessorContainers.Array.data[0]._animationProcessor._animBlendIndices.Array.data[6].Index
-      value: 7
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
       propertyPath: _targetProcessorContainers.Array.data[0]._animationProcessor._animBlendIndices.Array.data[7].Index
-      value: 8
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
       propertyPath: _targetProcessorContainers.Array.data[0]._animationProcessor._animBlendIndices.Array.data[8].Index
-      value: 9
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._animationProcessor._animBlendIndices.Array.data[0].Index
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._animationProcessor._animBlendIndices.Array.data[1].Index
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._animationProcessor._animBlendIndices.Array.data[2].Index
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._animationProcessor._animBlendIndices.Array.data[3].Index
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._animationProcessor._animBlendIndices.Array.data[4].Index
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._animationProcessor._animBlendIndices.Array.data[5].Index
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._animationProcessor._animBlendIndices.Array.data[6].Index
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._animationProcessor._animBlendIndices.Array.data[7].Index
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[2]._animationProcessor._animBlendIndices.Array.data[8].Index
-      value: 9
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._animationProcessor._animBlendIndices.Array.data[0].Index
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._animationProcessor._animBlendIndices.Array.data[1].Index
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._animationProcessor._animBlendIndices.Array.data[2].Index
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._animationProcessor._animBlendIndices.Array.data[3].Index
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._animationProcessor._animBlendIndices.Array.data[4].Index
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._animationProcessor._animBlendIndices.Array.data[5].Index
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._animationProcessor._animBlendIndices.Array.data[6].Index
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._animationProcessor._animBlendIndices.Array.data[7].Index
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 8156316538343237965, guid: 0e5c330c8ce917042b667b967e11994f, type: 3}
-      propertyPath: _targetProcessorContainers.Array.data[3]._animationProcessor._animBlendIndices.Array.data[8].Index
-      value: 9
+      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
